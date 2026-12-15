@@ -36,7 +36,7 @@ export function ThemeSwitcher({ theme, onChange }: ThemeSwitcherProps) {
             title={`Switch to ${opt.label} theme`}
             aria-label={`${opt.label} theme`}
             aria-pressed={active}
-            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-semibold transition"
+            className="inline-flex min-h-7 items-center gap-1.5 rounded-full px-2 py-1.5 text-[11px] font-semibold transition"
             style={{
               backgroundColor: active ? 'var(--ss-surface)' : 'transparent',
               color: active ? 'var(--ss-text)' : 'var(--ss-text-muted)',

@@ -61,8 +61,8 @@ export default function StudentApp({
 
   return (
     <div
-      className="min-h-screen"
-      style={{ backgroundColor: "var(--ss-bg)", color: "var(--ss-text)" }}
+      className="ss-app-background min-h-screen"
+      style={{ color: "var(--ss-text)" }}
     >
       <Header
         activeView={activeView}
@@ -80,12 +80,12 @@ export default function StudentApp({
         onResetDemoData={handleResetDemoData}
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-[76rem] px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
         {feedback && (
           <div
             role="status"
             aria-live="polite"
-            className="mb-5 flex items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-xs"
+            className="ss-toast-enter mb-6 flex items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-sm"
             style={
               feedback.kind === "error"
                 ? {

@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 interface InlineRollNumberProps {
   rollNumber: string;
   onSave: (nextRollNumber: string) => Promise<{ ok: boolean }>;
-  variant?: 'header' | 'hero';
+  variant?: 'header' | 'hero' | 'mobile';
 }
 
 export function InlineRollNumber({
