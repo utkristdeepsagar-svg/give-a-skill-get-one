@@ -1,0 +1,121 @@
+{
+  "source": {
+    "type": "code-archive",
+    "name": "SkillSwap.zip",
+    "inspection_manifest": "/tmp/migration-spec.json"
+  },
+  "capabilities": [
+    {
+      "capability": "Application code and visual design",
+      "source": "React/Vite source with landing page and four workspace views",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "Routes and navigation",
+      "source": "/ and /app with view, category, and search query parameters",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "Application schema",
+      "source": "TypeScript entities for members, offers, slots, bookings, ledger entries, and ratings",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "Bundled demo records",
+      "source": "Five demo members, fourteen offers, seeded bookings, ledger entries, and ratings in src/engine/seed.ts",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "Existing record export",
+      "source": "No exported production records are attached",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Request any real application records after the preview; the archive contains demo seed data only."
+    },
+    {
+      "capability": "Authentication identities",
+      "source": "No login or auth provider; five switchable demo members",
+      "outcome": "recreate_demo_identities",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "Authorization and business rules",
+      "source": "Pure functions enforcing booking, cancellation, completion, rating, and mentor ownership rules",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "Persistent application state",
+      "source": "Browser localStorage key skillswap_state_v1",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "Theme preference",
+      "source": "Browser localStorage key skillswap_theme_v1",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "Uploaded file bytes and storage buckets",
+      "source": "No uploads, media files, or storage integration detected",
+      "outcome": "not_present",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "External providers",
+      "source": "No payments, email, analytics, AI, or other third-party provider detected",
+      "outcome": "not_present",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "Public endpoints, callbacks, and webhooks",
+      "source": "No API routes, OAuth callbacks, or webhooks detected",
+      "outcome": "not_present",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "Schedules and background jobs",
+      "source": "No scheduled jobs detected",
+      "outcome": "not_present",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "Secrets and credentials",
+      "source": "No environment variables or credentials detected",
+      "outcome": "not_present",
+      "status": "not_applicable",
+      "next_action": "None beyond the Lovable Cloud connection managed by the platform."
+    },
+    {
+      "capability": "Cutover",
+      "source": "No published URL, custom domain, or external callers supplied",
+      "outcome": "not_present",
+      "status": "not_applicable",
+      "next_action": "Publish from Lovable when the migrated preview is accepted."
+    },
+    {
+      "capability": "Verification",
+      "source": "Source includes business-rule tests and interactive workflows",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": "None."
+    }
+  ]
+}

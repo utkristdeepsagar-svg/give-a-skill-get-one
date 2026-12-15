@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SkillSwap architecture
+
+- Keep SkillSwap's domain rules in `src/engine/rules.ts`: pure rule tests and server writes share one behavior source.
+- Store each anonymous demo workspace in `public.skillswap_workspaces`; the `default` row is the read-only template, and a first successful write creates the visitor's cookie-selected row.
+- Update personal workspaces with the previous `updated_at` value as an optimistic concurrency guard; never accept a workspace ID from client input.
+- Restrict the workspace table to trusted server code. Demo member selection and theme choice are interface preferences, not authenticated identities or authorization roles.
+- Keep workspace tabs and marketplace filters in `/app` search parameters so links, reloads, and browser history preserve the view.
