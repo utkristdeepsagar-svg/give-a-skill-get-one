@@ -24,6 +24,7 @@ import {
 } from '@/engine/types.ts';
 import { formatDateTime } from '@/utils/format.ts';
 import { InlineRollNumber } from './InlineRollNumber.tsx';
+import { LearningCompanion } from './SkillSwapIllustrations.tsx';
 
 export interface MarketplaceFilters {
   category: string;
@@ -138,10 +139,10 @@ export function MarketplaceView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       {/* Student Workspace Banner */}
       <section
-        className="rounded-3xl border p-5 sm:p-7"
+        className="rounded-[2rem] border p-6 sm:p-8"
         style={{
           background:
             'linear-gradient(135deg, var(--ss-surface-lavender) 0%, var(--ss-warm) 100%)',
@@ -150,7 +151,7 @@ export function MarketplaceView({
         }}
       >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-2">
+          <div className="max-w-xl space-y-3">
             <div
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
               style={{
@@ -159,10 +160,10 @@ export function MarketplaceView({
               }}
             >
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Student Marketplace · Zero Sign-In</span>
+              <span>Discover your next skill</span>
             </div>
-            <h1 className="font-display text-2xl font-semibold sm:text-3xl">
-              Explore peer skills &amp; reserve a time slot.
+            <h1 className="font-display text-3xl font-semibold sm:text-4xl">
+              A little curiosity goes a long way.
             </h1>
             <p
               className="max-w-2xl text-sm leading-relaxed"
@@ -178,7 +179,7 @@ export function MarketplaceView({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-stretch gap-3">
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             <InlineRollNumber
               rollNumber={activeMember.rollNumber}
               onSave={onUpdateRollNumber}
@@ -219,7 +220,7 @@ export function MarketplaceView({
       </section>
 
       {/* Search & Filters */}
-      <section className="ss-card space-y-3 rounded-3xl p-4 sm:p-5">
+      <section className="ss-card space-y-5 rounded-[1.75rem] p-5 sm:p-6">
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <div className="relative flex-1">
             <Search
@@ -228,10 +229,11 @@ export function MarketplaceView({
             />
             <input
               type="search"
+              aria-label="Search skills, topics, or mentors"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search skills, topics, or mentors..."
-              className="w-full rounded-full border py-2.5 pr-4 pl-10 text-sm focus:outline-none"
+              className="w-full rounded-full border py-3.5 pr-4 pl-10 text-sm"
               style={{
                 backgroundColor: 'var(--ss-surface-muted)',
                 borderColor: 'var(--ss-border)',
@@ -321,6 +323,7 @@ export function MarketplaceView({
                 key={cat}
                 type="button"
                 onClick={() => setCategoryFilter(cat)}
+                aria-pressed={active}
                 className="rounded-full px-3.5 py-1.5 text-xs font-semibold transition"
                 style={{
                   backgroundColor: active
@@ -336,6 +339,11 @@ export function MarketplaceView({
         </div>
       </section>
 
+      <div className="flex items-center justify-between gap-3 px-1">
+        <h2 className="text-lg font-extrabold">Skills from your peers</h2>
+        <span className="text-xs font-semibold text-muted-foreground" role="status">{filteredOffers.length} offers to explore</span>
+      </div>
+
       {/* Offer Grid */}
       {filteredOffers.length === 0 ? (
         <div
@@ -345,6 +353,7 @@ export function MarketplaceView({
             borderColor: 'var(--ss-border-strong)',
           }}
         >
+          <LearningCompanion variant="discover" className="mx-auto mb-3 max-w-52" decorative />
           <p className="text-base font-bold">
             No skill offers match your current filters.
           </p>
@@ -416,7 +425,7 @@ function OfferCard({
 
   return (
     <article
-      className={`ss-card flex flex-col justify-between rounded-3xl p-5 ${
+      className={`ss-card flex flex-col justify-between rounded-[1.75rem] p-6 ${
         fullyBooked ? 'opacity-90' : 'ss-card-interactive'
       }`}
     >
@@ -457,19 +466,19 @@ function OfferCard({
         </div>
 
         {/* Title & Description */}
-        <h2 className="mt-3.5 text-base font-extrabold leading-snug">
+        <h2 className="mt-5 text-lg font-extrabold leading-6">
           {offer.title}
         </h2>
         <p
-          className="mt-1.5 line-clamp-2 text-xs leading-relaxed"
+          className="mt-2 line-clamp-2 text-sm leading-6"
           style={{ color: 'var(--ss-text-muted)' }}
         >
           {offer.description}
         </p>
 
         {/* Mentor + Meta */}
-        <div className="mt-4 flex items-center justify-between gap-2 border-t pt-3.5">
-          <div className="flex items-center gap-2.5">
+        <div className="mt-5 grid gap-3 border-t pt-4">
+          <div className="flex min-w-0 items-center gap-2.5">
             <span
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-ss-on-primary"
               style={{ backgroundColor: mentor?.avatarColor ?? 'var(--ss-primary)' }}
@@ -563,6 +572,7 @@ function OfferCard({
                         key={slot.id}
                         type="button"
                         onClick={() => onSelectSlot(slot.id)}
+                        aria-pressed={selected}
                         className="flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs font-medium transition"
                         style={{
                           backgroundColor: selected

@@ -127,6 +127,7 @@ export default function StudentApp({
           </div>
         )}
 
+        <div key={activeView} className="ss-page-enter">
         {activeView === "marketplace" && (
           <MarketplaceView
             state={state}
@@ -182,6 +183,7 @@ export default function StudentApp({
             }
           />
         )}
+        </div>
       </main>
     </div>
   );

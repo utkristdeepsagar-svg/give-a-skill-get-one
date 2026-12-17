@@ -51,10 +51,13 @@
   --color-ss-primary: var(--ss-primary);
   --color-ss-star: var(--ss-amber);
   --color-ss-empty-star: var(--ss-border-strong);
+  --color-ss-success: var(--ss-emerald);
+  --color-ss-cta-line: var(--ss-cta-line);
 }
 
 :root {
   --radius: 0.875rem;
+  --ss-cta-line: oklch(0.9765 0.0098 87.47 / 0.12);
   --background: var(--ss-bg);
   --foreground: var(--ss-text);
   --card: var(--ss-surface);
@@ -550,4 +553,9 @@
   .ss-button-secondary:active {
     transform: none;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .ss-character-art { transform: none !important; }
 }

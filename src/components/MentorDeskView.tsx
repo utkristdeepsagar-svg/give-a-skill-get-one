@@ -26,6 +26,7 @@ import {
   type SkillOffer,
   type SkillSwapState,
 } from '@/engine/types.ts';
+import { LearningCompanion } from './SkillSwapIllustrations.tsx';
 import {
   formatDateTime,
   formatRelativeTime,
@@ -129,18 +130,31 @@ export function MentorDeskView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
+      <section className="relative overflow-hidden rounded-[2rem] border bg-card/65 p-6 shadow-sm sm:p-8">
+        <div className="max-w-2xl md:pr-28">
+          <p className="ss-section-label">Your mentor desk</p>
+          <h1 className="font-display mt-5 text-3xl font-semibold sm:text-4xl">What you know can open a door for someone.</h1>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">Share a skill, welcome a learner, and earn credits for your next discovery.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <span className="rounded-full border bg-card px-4 py-2 text-xs font-bold">{mentorOffers.length} published offers</span>
+            <span className="rounded-full border bg-card px-4 py-2 text-xs font-bold">{mentorBookings.filter((booking) => booking.status === 'Booked').length} booked sessions</span>
+            <span className="rounded-full bg-accent px-4 py-2 text-xs font-bold text-accent-foreground">{mentorBookings.filter((booking) => booking.status === 'Completed').reduce((sum, booking) => sum + booking.creditCost, 0)} credits earned</span>
+          </div>
+        </div>
+        <div className="pointer-events-none absolute -bottom-6 -right-4 hidden w-56 md:block" aria-hidden="true"><LearningCompanion variant="teach" decorative /></div>
+      </section>
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Create Offer Form */}
-        <section className="ss-card rounded-3xl p-5 lg:col-span-5 sm:p-7">
+        <section className="ss-card rounded-[1.75rem] p-6 sm:p-7 lg:col-span-5">
           <div className="flex items-center gap-2">
             <GraduationCap
               className="h-5 w-5"
               style={{ color: 'var(--ss-primary)' }}
             />
-            <h1 className="font-display text-xl font-semibold">
+            <h2 className="text-xl font-extrabold">
               Publish a Skill Offer
-            </h1>
+            </h2>
           </div>
           <p
             className="mt-1 text-xs"
@@ -167,7 +181,7 @@ export function MentorDeskView({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Docker Compose for Full-Stack Apps"
-                className="mt-1 w-full rounded-xl border px-3 py-2 text-sm focus:outline-none"
+                className="mt-1 w-full rounded-xl border px-3 py-2 text-sm"
                 style={{
                   backgroundColor: 'var(--ss-surface-muted)',
                   borderColor: 'var(--ss-border)',
@@ -189,7 +203,7 @@ export function MentorDeskView({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="What will the learner walk away with?"
-                className="mt-1 w-full rounded-xl border px-3 py-2 text-xs focus:outline-none"
+                className="mt-1 w-full rounded-xl border px-3 py-2 text-xs"
                 style={{
                   backgroundColor: 'var(--ss-surface-muted)',
                   borderColor: 'var(--ss-border)',
@@ -315,7 +329,7 @@ export function MentorDeskView({
               className="rounded-2xl border p-3.5"
               style={{ backgroundColor: 'var(--ss-surface-muted)' }}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold">
                   Future Time Slots ({slotStartTimes.length})
                 </span>
@@ -416,7 +430,7 @@ export function MentorDeskView({
 
         {/* Mentor Bookings Sorted by Start Time + My Offers */}
         <div className="space-y-6 lg:col-span-7">
-          <section className="ss-card rounded-3xl p-5 sm:p-7">
+          <section className="ss-card rounded-[1.75rem] p-6 sm:p-7">
             <div>
               <h2 className="text-lg font-extrabold">
                 Bookings on My Offers ({mentorBookings.length})
@@ -438,6 +452,7 @@ export function MentorDeskView({
                   color: 'var(--ss-text-muted)',
                 }}
               >
+                <LearningCompanion variant="teach" className="mx-auto mb-3 max-w-44" decorative />
                 No learners have booked your offers yet.
               </div>
             ) : (
@@ -579,7 +594,7 @@ export function MentorDeskView({
             )}
           </section>
 
-          <section className="ss-card rounded-3xl p-5 sm:p-7">
+          <section className="ss-card rounded-[1.75rem] p-6 sm:p-7">
             <h2 className="text-lg font-extrabold">
               My Published Offers ({mentorOffers.length})
             </h2>
@@ -667,7 +682,7 @@ export function MentorDeskView({
                               [offer.id]: e.target.value,
                             }))
                           }
-                          className="rounded-xl border px-2.5 py-1.5 text-xs"
+                          className="min-w-0 max-w-full rounded-xl border px-2.5 py-1.5 text-xs"
                           style={{
                             backgroundColor: 'var(--ss-surface)',
                             color: 'var(--ss-text)',

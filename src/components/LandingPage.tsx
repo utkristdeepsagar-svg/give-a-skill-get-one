@@ -324,7 +324,7 @@ export function LandingPage({
           <div className="mx-auto grid max-w-[76rem] items-center gap-10 px-4 pb-12 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[0.93fr_1.07fr] lg:gap-8 lg:px-8 lg:pb-16 lg:pt-20">
             <div className="relative z-10 max-w-xl">
               <div className="inline-flex items-center gap-2 rounded-full border bg-card/70 px-3.5 py-2 text-[0.7rem] font-bold tracking-[0.06em] text-muted-foreground shadow-xs backdrop-blur">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="h-2 w-2 rounded-full bg-ss-success" />
                 THE STUDENT SKILL EXCHANGE
               </div>
 
@@ -387,7 +387,7 @@ export function LandingPage({
                   </span>
                   <div>
                     <p className="text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground">Skill exchanged</p>
-                    <p className="mt-0.5 text-sm font-extrabold">+3 time credits</p>
+                    <p className="mt-0.5 text-sm font-extrabold">Teach. Earn. Learn.</p>
                   </div>
                 </div>
               </div>
@@ -547,7 +547,7 @@ export function LandingPage({
                       <div className="flex shrink-0 items-center gap-3 text-[0.7rem] font-semibold text-muted-foreground">
                         <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{offer.durationMinutes}m</span>
                         <span className="inline-flex items-center gap-1"><Star className="h-3.5 w-3.5 fill-ss-star text-ss-star" />{rating.average?.toFixed(1) ?? 'New'}</span>
-                        <span className="text-emerald-600">{openSlots.length} open</span>
+                        <span className="text-ss-success">{openSlots.length} open</span>
                       </div>
                     </div>
                   </button>
@@ -586,7 +586,7 @@ export function LandingPage({
                         <h3 className="text-sm font-extrabold leading-6">{pillar.title}</h3>
                         <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{pillar.description}</p>
                       </div>
-                      <Check className="ml-auto mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                      <Check className="ml-auto mt-1 h-4 w-4 shrink-0 text-ss-success" aria-hidden="true" />
                     </div>
                   );
                 })}
@@ -623,8 +623,8 @@ export function LandingPage({
             <div className="pointer-events-none absolute -bottom-10 -right-4 hidden w-[21rem] opacity-95 lg:block" aria-hidden="true">
               <LearningCompanion variant="celebrate" decorative />
             </div>
-            <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-white/10" aria-hidden="true" />
-            <div className="pointer-events-none absolute -right-8 -top-12 h-56 w-56 rounded-full border border-white/10" aria-hidden="true" />
+            <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-ss-cta-line" aria-hidden="true" />
+            <div className="pointer-events-none absolute -right-8 -top-12 h-56 w-56 rounded-full border border-ss-cta-line" aria-hidden="true" />
           </div>
         </section>
       </main>
