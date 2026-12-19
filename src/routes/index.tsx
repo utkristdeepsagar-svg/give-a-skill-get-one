@@ -57,6 +57,7 @@ function Index() {
         level: "",
         duration: "",
         open: "",
+        sort: "",
       },
     });
   };

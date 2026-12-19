@@ -32,6 +32,7 @@ export interface MarketplaceFilters {
   level: string;
   duration: string;
   open: boolean;
+  sort?: string | undefined;
 }
 
 interface MarketplaceViewProps {
@@ -66,6 +67,9 @@ export function MarketplaceView({
   const levelFilter = filters.level || 'All';
   const durationFilter = filters.duration || 'All';
   const hideFullyBooked = filters.open;
+  const sortBy = filters.sort || 'newest';
+  const setSortBy = (value: string) =>
+    onUpdateFilters({ sort: value === 'newest' ? '' : value });
   const setSearch = (value: string) => onUpdateFilters({ search: value });
   const setCategoryFilter = (value: string) =>
     onUpdateFilters({ category: value });
@@ -81,7 +85,7 @@ export function MarketplaceView({
 
   const filteredOffers = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return state.offers.filter((offer) => {
+    const filtered = state.offers.filter((offer) => {
       if (categoryFilter !== 'All' && offer.category !== categoryFilter) {
         return false;
       }
@@ -106,6 +110,37 @@ export function MarketplaceView({
         (mentor?.name.toLowerCase().includes(query) ?? false)
       );
     });
+
+    const ratingValue = (offer: SkillOffer) =>
+      getOfferRatingSummary(state, offer.id).average ?? -1;
+    const soonestSlot = (offer: SkillOffer) => {
+      const startTime = getOpenSlotsForOffer(offer, now)[0]?.startTime;
+      return startTime ? Date.parse(startTime) : Number.MAX_SAFE_INTEGER;
+    };
+    const createdAt = (offer: SkillOffer) =>
+      Date.parse(offer.createdAt ?? '') || 0;
+
+    const sorted = [...filtered];
+    switch (sortBy) {
+      case 'credits-asc':
+        sorted.sort((a, b) => a.creditCost - b.creditCost);
+        break;
+      case 'credits-desc':
+        sorted.sort((a, b) => b.creditCost - a.creditCost);
+        break;
+      case 'rating':
+        sorted.sort((a, b) => ratingValue(b) - ratingValue(a));
+        break;
+      case 'soonest':
+        sorted.sort((a, b) => soonestSlot(a) - soonestSlot(b));
+        break;
+      case 'duration':
+        sorted.sort((a, b) => a.durationMinutes - b.durationMinutes);
+        break;
+      default:
+        sorted.sort((a, b) => createdAt(b) - createdAt(a));
+    }
+    return sorted;
   }, [
     categoryFilter,
     durationFilter,
@@ -113,6 +148,7 @@ export function MarketplaceView({
     levelFilter,
     now,
     search,
+    sortBy,
     state,
   ]);
 
@@ -126,7 +162,8 @@ export function MarketplaceView({
     categoryFilter !== 'All' ||
     levelFilter !== 'All' ||
     durationFilter !== 'All' ||
-    hideFullyBooked;
+    hideFullyBooked ||
+    sortBy !== 'newest';
 
   const resetFilters = () => {
     onUpdateFilters({
@@ -135,6 +172,7 @@ export function MarketplaceView({
       level: 'All',
       duration: 'All',
       open: false,
+      sort: '',
     });
   };
 
@@ -276,6 +314,25 @@ export function MarketplaceView({
               <option value="All">30 &amp; 60 mins</option>
               <option value="30">30 mins</option>
               <option value="60">60 mins</option>
+            </select>
+
+            <select
+              aria-label="Sort offers"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="rounded-full border px-3.5 py-2 text-xs font-semibold"
+              style={{
+                backgroundColor: 'var(--ss-surface)',
+                borderColor: 'var(--ss-border)',
+                color: 'var(--ss-text)',
+              }}
+            >
+              <option value="newest">Sort: Newest</option>
+              <option value="credits-asc">Credits: Low to High</option>
+              <option value="credits-desc">Credits: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="soonest">Soonest Slot</option>
+              <option value="duration">Shortest Session</option>
             </select>
 
             <label

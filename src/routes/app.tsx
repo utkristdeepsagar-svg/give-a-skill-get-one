@@ -21,6 +21,7 @@ const DEFAULT_SEARCH = {
   level: "",
   duration: "",
   open: "",
+  sort: "",
 };
 
 const appSearchSchema = z.object({
@@ -30,6 +31,7 @@ const appSearchSchema = z.object({
   level: z.string().default("").catch(""),
   duration: z.string().default("").catch(""),
   open: z.string().default("").catch(""),
+  sort: z.string().default("").catch(""),
 });
 
 const VALID_VIEWS: AppView[] = ["marketplace", "wallet", "sessions", "mentor"];
@@ -90,6 +92,7 @@ function WorkspaceRoute() {
         ...(filters.level !== undefined ? { level: filters.level } : {}),
         ...(filters.duration !== undefined ? { duration: filters.duration } : {}),
         ...(filters.open !== undefined ? { open: filters.open ? "true" : "" } : {}),
+        ...(filters.sort !== undefined ? { sort: filters.sort } : {}),
       }),
     });
   };
@@ -108,6 +111,7 @@ function WorkspaceRoute() {
         level: search.level,
         duration: search.duration,
         open: search.open === "true",
+        sort: search.sort,
       }}
       onUpdateFilters={updateFilters}
     />

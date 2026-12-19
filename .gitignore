@@ -20,6 +20,9 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Local file-backed SkillSwap workspace data
+.data
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

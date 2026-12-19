@@ -6,11 +6,11 @@ const THEME_STORAGE_KEY = "skillswap_theme_v1";
 const VALID_THEMES: SkillSwapTheme[] = ["cream", "lavender", "plum"];
 
 export function useTheme() {
-  const [theme, setThemeState] = useState<SkillSwapTheme>("cream");
+  const [theme, setThemeState] = useState<SkillSwapTheme>("lavender");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let nextTheme: SkillSwapTheme = "cream";
+    let nextTheme: SkillSwapTheme = "lavender";
     try {
       const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
       if (stored && VALID_THEMES.includes(stored as SkillSwapTheme)) {

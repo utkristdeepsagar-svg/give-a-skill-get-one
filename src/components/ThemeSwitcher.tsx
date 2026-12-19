@@ -11,8 +11,8 @@ const OPTIONS: {
   swatch: string;
 }[] = [
   { id: 'cream', label: 'Warm Cream', swatch: 'oklch(0.9801 0.0074 80.72)' },
-  { id: 'lavender', label: 'Soft Lavender', swatch: 'oklch(0.9183 0.0443 299.78)' },
-  { id: 'plum', label: 'Evening Plum', swatch: 'oklch(0.2256 0.0478 293.22)' },
+  { id: 'lavender', label: 'Soft Lavender', swatch: 'oklch(0.63 0.17 297)' },
+  { id: 'plum', label: 'Evening Plum', swatch: 'oklch(0.36 0.14 293)' },
 ];
 
 export function ThemeSwitcher({ theme, onChange }: ThemeSwitcherProps) {
@@ -20,7 +20,7 @@ export function ThemeSwitcher({ theme, onChange }: ThemeSwitcherProps) {
     <div
       role="group"
       aria-label="Theme switcher"
-      className="inline-flex items-center gap-1 rounded-full border p-1"
+      className="ss-theme-switcher inline-flex items-center gap-0.5 rounded-full border p-1"
       style={{
         backgroundColor: 'var(--ss-surface-muted)',
         borderColor: 'var(--ss-border)',

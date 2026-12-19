@@ -1,3 +1,5 @@
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { getCookie, setCookie } from "@tanstack/react-start/server";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Json } from "@/integrations/supabase/types";
@@ -23,13 +25,64 @@ const WORKSPACE_COOKIE = "skillswap_workspace";
 const WORKSPACE_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+// Local file-backed fallback, used only when Supabase is not configured.
+const LOCAL_STORE_PATH = join(
+  process.cwd(),
+  ".data",
+  "skillswap-workspaces.json",
+);
+
+type LocalStore = Record<string, { state: SkillSwapState; updatedAt: string }>;
+
+let localStoreQueue: Promise<unknown> = Promise.resolve();
+
+function hasSupabaseConfig(): boolean {
+  return Boolean(
+    process.env["SUPABASE_URL"] && process.env["SUPABASE_SERVICE_ROLE_KEY"],
+  );
+}
+
+function withLocalStore<T>(task: () => Promise<T>): Promise<T> {
+  const run = localStoreQueue.then(task, task);
+  localStoreQueue = run.catch(() => undefined);
+  return run;
+}
+
+async function readLocalStore(): Promise<LocalStore> {
+  try {
+    const raw = await readFile(LOCAL_STORE_PATH, "utf8");
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return {};
+    }
+    return parsed as LocalStore;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return {};
+    throw error;
+  }
+}
+
+async function writeLocalStore(store: LocalStore): Promise<void> {
+  await mkdir(dirname(LOCAL_STORE_PATH), { recursive: true });
+  const tempPath = `${LOCAL_STORE_PATH}.${crypto.randomUUID()}.tmp`;
+  await writeFile(tempPath, JSON.stringify(store, null, 2), "utf8");
+  await rename(tempPath, LOCAL_STORE_PATH);
+}
+
+function localRowToWorkspace(row: {
+  state: SkillSwapState;
+  updatedAt: string;
+}, id: string): WorkspaceRow {
+  return { id, state: parseStoredState(row.state), updatedAt: row.updatedAt };
+}
+
 interface WorkspaceRow {
   id: string;
   state: SkillSwapState;
   updatedAt: string;
 }
 
-function parseStoredState(value: Json): SkillSwapState {
+function parseStoredState(value: unknown): SkillSwapState {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new Error("SkillSwap workspace data is invalid.");
   }
@@ -49,6 +102,12 @@ function parseStoredState(value: Json): SkillSwapState {
 }
 
 async function selectWorkspace(id: string): Promise<WorkspaceRow | null> {
+  if (!hasSupabaseConfig()) {
+    const store = await readLocalStore();
+    const row = store[id];
+    return row ? localRowToWorkspace(row, id) : null;
+  }
+
   const { data, error } = await supabaseAdmin
     .from("skillswap_workspaces")
     .select("id, state, updated_at")
@@ -68,12 +127,44 @@ async function selectWorkspace(id: string): Promise<WorkspaceRow | null> {
   };
 }
 
+async function ensureLocalDefaultWorkspace(
+  workspaceId: string,
+): Promise<WorkspaceRow | null> {
+  if (workspaceId === DEFAULT_WORKSPACE_ID) {
+    return withLocalStore(async () => {
+      const store = await readLocalStore();
+      const existing = store[DEFAULT_WORKSPACE_ID];
+      if (existing) return localRowToWorkspace(existing, DEFAULT_WORKSPACE_ID);
+      const state = createInitialState(Date.now());
+      store[DEFAULT_WORKSPACE_ID] = {
+        state,
+        updatedAt: new Date().toISOString(),
+      };
+      await writeLocalStore(store);
+      return {
+        id: DEFAULT_WORKSPACE_ID,
+        state,
+        updatedAt: store[DEFAULT_WORKSPACE_ID]!.updatedAt,
+      };
+    });
+  }
+  return selectWorkspace(workspaceId);
+}
+
 async function getCurrentWorkspace(): Promise<WorkspaceRow> {
   const cookieValue = getCookie(WORKSPACE_COOKIE);
   const workspaceId =
     cookieValue && WORKSPACE_ID_PATTERN.test(cookieValue)
       ? cookieValue
       : DEFAULT_WORKSPACE_ID;
+
+  if (!hasSupabaseConfig()) {
+    const selected = await ensureLocalDefaultWorkspace(workspaceId);
+    if (selected) return selected;
+    const fallback = await ensureLocalDefaultWorkspace(DEFAULT_WORKSPACE_ID);
+    if (!fallback) throw new Error("SkillSwap demo data is unavailable.");
+    return fallback;
+  }
 
   const selected = await selectWorkspace(workspaceId);
   if (selected) return selected;
@@ -92,11 +183,61 @@ export async function readSkillSwapWorkspace(): Promise<SkillSwapWorkspaceData> 
   };
 }
 
+function setWorkspaceCookie(personalWorkspaceId: string): void {
+  setCookie(WORKSPACE_COOKIE, personalWorkspaceId, {
+    httpOnly: true,
+    secure: process.env["NODE_ENV"] === "production",
+    sameSite: "lax",
+    maxAge: 60 * 60 * 24 * 365,
+    path: "/",
+  });
+}
+
+async function saveLocalWorkspaceState(
+  workspace: WorkspaceRow,
+  state: SkillSwapState,
+  message: string,
+): Promise<SkillSwapActionResult> {
+  return withLocalStore(async () => {
+    const store = await readLocalStore();
+
+    if (workspace.id === DEFAULT_WORKSPACE_ID) {
+      const personalWorkspaceId = crypto.randomUUID();
+      store[personalWorkspaceId] = {
+        state,
+        updatedAt: new Date().toISOString(),
+      };
+      await writeLocalStore(store);
+      setWorkspaceCookie(personalWorkspaceId);
+      return { ok: true, state, message };
+    }
+
+    const existing = store[workspace.id];
+    if (!existing || existing.updatedAt !== workspace.updatedAt) {
+      return {
+        ok: false,
+        error: "This workspace changed in another tab. Refresh and try again.",
+      };
+    }
+
+    store[workspace.id] = {
+      state,
+      updatedAt: new Date().toISOString(),
+    };
+    await writeLocalStore(store);
+    return { ok: true, state, message };
+  });
+}
+
 async function saveWorkspaceState(
   workspace: WorkspaceRow,
   state: SkillSwapState,
   message: string,
 ): Promise<SkillSwapActionResult> {
+  if (!hasSupabaseConfig()) {
+    return saveLocalWorkspaceState(workspace, state, message);
+  }
+
   if (workspace.id === DEFAULT_WORKSPACE_ID) {
     const personalWorkspaceId = crypto.randomUUID();
     const { error } = await supabaseAdmin.from("skillswap_workspaces").insert({
@@ -109,13 +250,7 @@ async function saveWorkspaceState(
       return { ok: false, error: "Your change could not be saved. Please try again." };
     }
 
-    setCookie(WORKSPACE_COOKIE, personalWorkspaceId, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
-      maxAge: 60 * 60 * 24 * 365,
-      path: "/",
-    });
+    setWorkspaceCookie(personalWorkspaceId);
     return { ok: true, state, message };
   }
 
