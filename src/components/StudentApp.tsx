@@ -9,6 +9,7 @@ import {
 import { MentorDeskView } from "./MentorDeskView";
 import { MySessionsView } from "./MySessionsView";
 import { WalletView } from "./WalletView";
+import { TechAtmosphere } from "./TechAtmosphere";
 
 interface StudentAppProps {
   skillSwap: ReturnType<typeof useSkillSwap>;
@@ -61,9 +62,10 @@ export default function StudentApp({
 
   return (
     <div
-      className="ss-app-background min-h-screen"
+      className="ss-futuristic ss-app-background relative isolate min-h-screen"
       style={{ color: "var(--ss-text)" }}
     >
+      <TechAtmosphere />
       <Header
         activeView={activeView}
         onChangeView={onChangeView}
@@ -80,7 +82,7 @@ export default function StudentApp({
         onResetDemoData={handleResetDemoData}
       />
 
-      <main className="mx-auto max-w-[76rem] px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
+      <main className="relative mx-auto max-w-[76rem] px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
         {feedback && (
           <div
             role="status"

@@ -202,7 +202,7 @@ export function MySessionsView({
 
   return (
     <div className="space-y-7">
-      <section className="relative overflow-hidden rounded-[2rem] border bg-card/65 p-6 shadow-sm sm:p-8">
+      <section className="ss-workspace-banner relative overflow-hidden rounded-[2rem] border bg-card/65 p-6 shadow-sm sm:p-8">
         <div className="relative z-10 max-w-2xl">
           <p className="ss-section-label">My learning sessions</p>
           <h1 className="font-display mt-5 text-3xl font-semibold sm:text-4xl">

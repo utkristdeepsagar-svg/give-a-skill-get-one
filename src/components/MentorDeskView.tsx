@@ -131,7 +131,7 @@ export function MentorDeskView({
 
   return (
     <div className="space-y-7">
-      <section className="relative overflow-hidden rounded-[2rem] border bg-card/65 p-6 shadow-sm sm:p-8">
+      <section className="ss-workspace-banner relative overflow-hidden rounded-[2rem] border bg-card/65 p-6 shadow-sm sm:p-8">
         <div className="max-w-2xl md:pr-28">
           <p className="ss-section-label">Your mentor desk</p>
           <h1 className="font-display mt-5 text-3xl font-semibold sm:text-4xl">What you know can open a door for someone.</h1>

@@ -142,7 +142,7 @@ export function MarketplaceView({
     <div className="space-y-7">
       {/* Student Workspace Banner */}
       <section
-        className="rounded-[2rem] border p-6 sm:p-8"
+        className="ss-workspace-banner rounded-[2rem] border p-6 sm:p-8"
         style={{
           background:
             'linear-gradient(135deg, var(--ss-surface-lavender) 0%, var(--ss-warm) 100%)',

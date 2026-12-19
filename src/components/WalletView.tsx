@@ -80,7 +80,7 @@ export function WalletView({
   return (
     <div className="space-y-7">
       <section
-        className="overflow-hidden rounded-[2rem] border shadow-sm"
+        className="ss-workspace-banner overflow-hidden rounded-[2rem] border shadow-sm"
         style={{
           background: 'linear-gradient(130deg, var(--ss-surface-lavender), var(--ss-warm))',
           borderColor: 'var(--ss-border-strong)',

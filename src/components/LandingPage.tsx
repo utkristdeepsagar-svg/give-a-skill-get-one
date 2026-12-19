@@ -35,6 +35,7 @@ import {
   type CompanionVariant,
 } from './SkillSwapIllustrations.tsx';
 import { ThemeSwitcher } from './ThemeSwitcher.tsx';
+import { TechAtmosphere } from './TechAtmosphere';
 
 export interface AppLaunchOptions {
   view?: 'marketplace' | 'wallet' | 'sessions' | 'mentor' | undefined;
@@ -206,7 +207,7 @@ export function LandingPage({
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
-    <div className="min-h-screen overflow-hidden bg-background text-foreground">
+    <div className="ss-futuristic ss-landing min-h-screen overflow-hidden bg-background text-foreground">
       <header
         className="sticky top-0 z-40 border-b backdrop-blur-xl"
         style={{
@@ -315,13 +316,14 @@ export function LandingPage({
           id="top"
           onMouseMove={handleHeroPointerMove}
           onMouseLeave={() => setPointerOffset({ x: 0, y: 0 })}
-          className="relative"
+          className="ss-tech-hero relative isolate"
           style={{
             background:
               'radial-gradient(circle at 4% 12%, var(--ss-primary-soft) 0%, transparent 30%), radial-gradient(circle at 94% 82%, var(--ss-warm) 0%, transparent 26%)',
           }}
         >
-          <div className="mx-auto grid max-w-[76rem] items-center gap-10 px-4 pb-12 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[0.93fr_1.07fr] lg:gap-8 lg:px-8 lg:pb-16 lg:pt-20">
+          <TechAtmosphere />
+          <div className="relative mx-auto grid max-w-[76rem] items-center gap-10 px-4 pb-12 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[0.93fr_1.07fr] lg:gap-8 lg:px-8 lg:pb-16 lg:pt-20">
             <div className="relative z-10 max-w-xl">
               <div className="inline-flex items-center gap-2 rounded-full border bg-card/70 px-3.5 py-2 text-[0.7rem] font-bold tracking-[0.06em] text-muted-foreground shadow-xs backdrop-blur">
                 <span className="h-2 w-2 rounded-full bg-ss-success" />
@@ -330,7 +332,7 @@ export function LandingPage({
 
               <h1 className="mt-7 text-[2.75rem] font-extrabold leading-[1.03] tracking-[-0.055em] sm:text-[3.7rem] lg:text-[3.85rem]">
                 Learn Something New.
-                <span className="font-display mt-2 block font-semibold leading-[1.08] tracking-[-0.045em] text-ss-primary">
+                <span className="ss-future-title font-display mt-2 block font-semibold leading-[1.08] tracking-[-0.045em] text-ss-primary">
                   Teach Something You Love.
                 </span>
               </h1>
@@ -373,7 +375,7 @@ export function LandingPage({
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[39rem] lg:max-w-none">
+            <div className="ss-scene-shell relative mx-auto w-full max-w-[39rem] lg:max-w-none">
               <div
                 className="relative transition-transform duration-300 ease-out"
                 style={{ transform: `translate3d(${pointerOffset.x}px, ${pointerOffset.y}px, 0)` }}
